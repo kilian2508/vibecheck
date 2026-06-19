@@ -1,0 +1,21 @@
+name: vibecheck-github
+services:
+  postgres:
+    image: 'postgres:16'
+    environment:
+      - 'POSTGRES_DB=vibecheckdb'
+      - 'POSTGRES_USER=postgres'
+      - 'POSTGRES_PASSWORD=geheim123'
+    ports:
+      - '25432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vibecheckdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local

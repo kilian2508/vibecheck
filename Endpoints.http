@@ -1,0 +1,126 @@
+### VibeCheck REST API Tests
+### Base URL: http://localhost:28080/api/v1
+
+### ============================================
+### ARTIST ENDPOINTS
+### ============================================
+
+### Get all artists
+GET http://localhost:28080/api/v1/artists
+Accept: application/json
+
+### Get artist by ID
+GET http://localhost:28080/api/v1/artists/1
+Accept: application/json
+
+### Test error-handling
+GET http://localhost:28080/api/v1/artists/-1
+
+### ============================================
+### EVENT ENDPOINTS
+### ============================================
+
+### Get all events (paginated)
+GET http://localhost:28080/api/v1/events
+Accept: application/json
+
+### Get all events sorted by averageRating, asc
+GET http://localhost:28080/api/v1/events?page=0&size=2&sort=averageRating,asc
+Accept: application/json
+
+### Get all events sorted by eventDate, location, asc
+GET http://localhost:28080/api/v1/events?page=0&size=2&sort=eventDate,asc&sort=location,desc
+Accept: application/json
+
+### Get all events - test error handling
+GET http://localhost:28080/api/v1/events?page=100&size=10
+Accept: application/json
+
+### Get all events - test error handling with a non-existing property
+GET http://localhost:28080/api/v1/events?page=1&size=2&sort=name,asc
+Accept: application/json
+
+### Get event by ID
+GET http://localhost:28080/api/v1/events/1
+Accept: application/json
+
+### Test error handling
+GET http://localhost:28080/api/v1/events/-1
+Accept: application/json
+
+### Get events by artist ID
+GET http://localhost:28080/api/v1/events/artist/1
+Accept: application/json
+
+### ============================================
+### RATING ENDPOINTS
+### ============================================
+
+### Get ratings for an event
+GET http://localhost:28080/api/v1/ratings/event/1
+Accept: application/json
+
+### Add a rating to an event
+POST http://localhost:28080/api/v1/ratings/event/1
+Content-Type: application/json
+
+{
+  "stars": 5,
+  "comment": "Amazing event! Great atmosphere and performance."
+}
+
+### Add another rating (4 stars)
+POST http://localhost:28080/api/v1/ratings/event/1
+Content-Type: application/json
+
+{
+  "stars": 4,
+  "comment": "Really enjoyed the show, but the sound quality could be better."
+}
+
+### Add rating with minimum stars
+POST http://localhost:28080/api/v1/ratings/event/2
+Content-Type: application/json
+
+{
+  "stars": 1,
+  "comment": "Disappointing experience overall."
+}
+
+### ============================================
+### ERROR CASES
+### ============================================
+
+### Get non-existent event (should return 404)
+GET http://localhost:28080/api/v1/events/99999
+Accept: application/json
+
+### Get non-existent artist (should return 404)
+GET http://localhost:28080/api/v1/artists/99999
+Accept: application/json
+
+### Add rating with invalid stars (should return 400)
+POST http://localhost:28080/api/v1/ratings/event/1
+Content-Type: application/json
+
+{
+  "stars": 6,
+  "comment": "This should fail - stars out of range"
+}
+
+### Add rating with missing comment (should return 400)
+POST http://localhost:28080/api/v1/ratings/event/1
+Content-Type: application/json
+
+{
+  "stars": 3
+}
+
+### Add rating with empty comment (should return 400)
+POST http://localhost:28080/api/v1/ratings/event/1
+Content-Type: application/json
+
+{
+  "stars": 3,
+  "comment": ""
+}
